@@ -1,10 +1,10 @@
 import { services } from "@/lib/content/services";
 
 /**
- * Where each service sits across a rollout, for Exhibit 01 and the small
+ * Where each service sits across a rollout, for the rollout map and the small
  * track beside each service. Illustrative positions on a three-phase track
  * (0 to 3): before migration, migration, after go-live. Go-live sits at 2.
- * `tail` extends a second, highlighted segment (embedded change agents).
+ * `tail` extends a second, quieter segment (embedded change agents).
  */
 export type Span = { start: number; end: number; tail?: number };
 

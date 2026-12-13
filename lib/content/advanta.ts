@@ -121,7 +121,7 @@ export const advanta = {
   },
   /** The home page band that introduces the toolkit. */
   band: {
-    index: "Our product",
+    index: "Our toolkit",
     heading: ["The toolkit behind", "real rollouts."],
     body: "Advanta365 is the change management and user adoption toolkit behind real SharePoint Online rollouts. It is what we built, delivered, revised, and delivered again with real clients. Ready to use as is, or tailor with AI.",
   },
@@ -135,7 +135,6 @@ export const advanta = {
   /** Section copy for the /advanta365 page. Facts only from the fields above. */
   page: {
     heroAside: "Sold at advanta365.com",
-    deskLabel: "Untitled",
     countsIndex: "In the box",
     countsHeading: "A rollout’s worth of documents, ready to use.",
     countNotes: [
@@ -148,9 +147,8 @@ export const advanta = {
     contentsLead:
       "Playbooks, templates, field guides, and training from real SharePoint Online rollouts. Use them as they are, or tailor them with AI.",
     phasesIndex: "Rollout order",
-    phasesExhibitTitle: "From defining the change to making it stick",
-    phasesExhibitNote:
-      "Illustrative. Phases marked Sample include one of the six free templates.",
+    phasesNote:
+      "Phases marked Sample include one of the six free templates.",
     phasesListLabel: "The eleven phases of a rollout, in order",
     sampleTag: "Sample",
     sampleTagSr: "free sample available",

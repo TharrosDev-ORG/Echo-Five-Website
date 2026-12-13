@@ -15,7 +15,6 @@ export default function OgImage() {
   return renderOgCard({
     eyebrow: `${advanta.name} · ${advanta.byline}`,
     lines: page.heading,
-    mark: "blank page.",
     footer: advanta.counts.slice(0, 3).map((c) => `${c.value} ${c.label.toLowerCase()}`),
   });
 }

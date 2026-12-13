@@ -11,9 +11,8 @@ import Engagement from "@/components/approach/Engagement";
 export const metadata = pageMetadata(pages.approach.path, pages.approach.title, pages.approach.description);
 
 /**
- * /approach: why rollouts stall (Exhibit 01), the Prosci ADKAR method read
- * stage by stage (Exhibit 02), how an engagement runs (Exhibit 03), the
- * conference talk, and the ask.
+ * /approach: why rollouts stall, the Prosci ADKAR method stage by stage, how
+ * an engagement runs, the conference talk, and the ask.
  */
 export default function ApproachPage() {
   const page = pages.approach;
@@ -23,7 +22,7 @@ export default function ApproachPage() {
       <Problem />
       <Method />
       <Engagement />
-      <Talk n="04" />
+      <Talk tone="paper" />
       <Closing />
     </>
   );

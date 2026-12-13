@@ -10,5 +10,5 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OgImage() {
-  return renderOgCard({ eyebrow: page.index, lines: page.heading, mark: "properly." });
+  return renderOgCard({ eyebrow: page.index, lines: page.heading });
 }

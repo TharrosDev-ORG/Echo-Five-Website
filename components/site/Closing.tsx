@@ -2,43 +2,42 @@ import { closing } from "@/lib/content/shared";
 import { site } from "@/lib/site";
 import Lines from "@/components/ui/Lines";
 import Button from "@/components/ui/Button";
-import Arrow from "@/components/ui/Arrow";
-import Index from "@/components/ui/Index";
+import Kicker from "@/components/ui/Kicker";
 
 /**
- * The ask that ends every page except Contact: a paper band with a giant
- * serif statement, the primary action, and the direct email.
+ * The ask that ends every page except Contact: a stone band with the
+ * statement on the left and the action and direct email on the right.
  */
 export default function Closing() {
   return (
-    <section aria-labelledby="closing-heading" className="tone-mist band relative overflow-hidden">
+    <section aria-labelledby="closing-heading" className="tone-stone band">
       <div className="wrap">
-        <Index className="mb-10">{closing.index}</Index>
-        <Lines
-          id="closing-heading"
-          as="h2"
-          lines={closing.heading}
-          className="serif text-display max-w-[16ch]"
-        />
-        <div className="mt-12 grid gap-10 min-[900px]:mt-16 min-[900px]:grid-cols-[minmax(0,34rem)_1fr] min-[900px]:items-end">
-          <p className="text-lead text-fg-2" data-reveal="">
-            {closing.body}
-          </p>
+        <div className="grid-12 gap-y-12">
+          <div className="col-span-12 min-[1000px]:col-span-7">
+            <Kicker>{closing.index}</Kicker>
+            <Lines
+              id="closing-heading"
+              as="h2"
+              lines={closing.heading}
+              className="serif mt-8 text-display max-w-[16ch]"
+            />
+          </div>
           <div
-            className="flex flex-col items-start gap-5 min-[900px]:items-end"
+            className="col-span-12 min-[1000px]:col-span-4 min-[1000px]:col-start-9 min-[1000px]:self-end"
             data-reveal=""
-            style={{ "--d": 120 } as React.CSSProperties}
           >
-            <Button href="/contact" size="lg">
-              {closing.primary}
-            </Button>
-            <p className="text-small text-fg-3">
-              {closing.emailLabel}{" "}
-              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-1 text-fg">
-                <span className="link">{site.email}</span>
-                <Arrow dir="up-right" />
-              </a>
-            </p>
+            <p className="text-lead text-fg-2">{closing.body}</p>
+            <div className="mt-8 flex flex-col items-start gap-5">
+              <Button href="/contact" size="lg">
+                {closing.primary}
+              </Button>
+              <p className="text-small text-fg-3">
+                {closing.emailLabel}{" "}
+                <a href={`mailto:${site.email}`} className="link">
+                  {site.email}
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </div>

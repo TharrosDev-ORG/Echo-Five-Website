@@ -1,63 +1,52 @@
 import { services, type Service } from "@/lib/content/services";
-import Index from "@/components/ui/Index";
-import Lines from "@/components/ui/Lines";
+import Kicker from "@/components/ui/Kicker";
 import SpanTrack from "@/components/services/SpanTrack";
 
-const total = String(services.items.length).padStart(2, "0");
-
 /**
- * One service: a giant numeral that holds still (CSS sticky, from 1200px)
- * while the title, body, and deliverables scroll past it.
+ * One service: the number, title, and where it sits on the left (held in
+ * place from 1200px), the description and what you get on the right.
  */
 function ServiceSection({ s }: { s: Service }) {
   const titleId = `${s.slug}-title`;
   return (
-    <section id={s.slug} aria-labelledby={titleId} className="border-t border-fg">
-      <div className="label flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pt-3 text-fg-3">
-        <p>
-          <span className="text-accent">{s.n}</span> / {total}
-        </p>
-        <p className="text-fg">{s.tag}</p>
-      </div>
-
-      <div className="grid-12 gap-y-8 pb-20 pt-8 min-[900px]:pb-28 min-[900px]:pt-12">
+    <section id={s.slug} aria-labelledby={titleId} className="border-t border-rule-strong">
+      <div className="grid-12 gap-y-8 py-14 min-[900px]:py-20">
         <div className="col-span-12 min-[1200px]:col-span-5">
           <div className="min-[1200px]:sticky min-[1200px]:top-28">
-            <p
-              aria-hidden="true"
-              className="serif tabular text-[clamp(6rem,2.5rem+11vw,14.5rem)] leading-[0.8] tracking-[-0.055em] text-fg"
-              data-reveal="fade"
-            >
-              {s.n}
+            <p className="flex items-baseline gap-4 text-small text-fg-3">
+              <span aria-hidden="true" className="serif text-[1.125rem] text-accent tabular">
+                {s.n}
+              </span>
+              <span>{s.tag}</span>
             </p>
-            <SpanTrack slug={s.slug} className="mt-12 hidden max-w-[26rem] min-[1200px]:block" />
+            <h2 id={titleId} className="serif mt-5 max-w-[16ch] text-h2" data-reveal="">
+              {s.title}
+            </h2>
+            <SpanTrack slug={s.slug} className="mt-10 hidden max-w-[24rem] min-[1200px]:block" />
           </div>
         </div>
 
-        <div className="col-span-12 min-[1200px]:col-span-6 min-[1200px]:col-start-7">
-          <Lines as="h2" id={titleId} className="serif max-w-[18ch] text-h2" lines={[s.title]} />
-          <p className="mt-8 max-w-[38rem] text-lead text-fg-2" data-reveal="" style={{ "--d": 120 } as React.CSSProperties}>
+        <div className="col-span-12 min-[1200px]:col-span-6 min-[1200px]:col-start-7 min-[1200px]:pt-11">
+          <p className="max-w-[38rem] text-lead text-fg-2" data-reveal="" style={{ "--d": 100 } as React.CSSProperties}>
             {s.body}
           </p>
 
-          <SpanTrack slug={s.slug} className="mt-10 max-w-[26rem] min-[1200px]:hidden" />
+          <SpanTrack slug={s.slug} className="mt-10 max-w-[24rem] min-[1200px]:hidden" />
 
-          <h3 className="label mt-14 text-fg-3 min-[900px]:mt-16">{services.deliverablesLabel}</h3>
-          <ol className="mt-4 border-t border-fg">
+          <h3 className="label mt-12 text-fg-3">{services.deliverablesLabel}</h3>
+          <ul className="mt-4 border-t border-rule">
             {s.deliverables.map((d, i) => (
               <li
                 key={d}
-                className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline border-b border-rule py-5 min-[900px]:py-6"
+                className="flex items-baseline gap-4 border-b border-rule py-4"
                 data-reveal=""
-                style={{ "--d": 160 + i * 90 } as React.CSSProperties}
+                style={{ "--d": 140 + i * 70 } as React.CSSProperties}
               >
-                <span aria-hidden="true" className="label text-fg-3">
-                  {s.n}.{i + 1}
-                </span>
-                <span className="serif text-h4 text-fg min-[900px]:text-[1.625rem] min-[900px]:leading-[1.2]">{d}</span>
+                <span aria-hidden="true" className="h-px w-4 shrink-0 translate-y-[-0.3em] bg-accent" />
+                <span className="serif text-h4 text-fg">{d}</span>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </div>
     </section>
@@ -67,11 +56,9 @@ function ServiceSection({ s }: { s: Service }) {
 /** The six services in full, each its own section with an anchor id (its slug). */
 export default function ServiceSequence() {
   return (
-    <div className="tone-paper pt-[clamp(5rem,3rem+7vw,11rem)]">
+    <div className="tone-paper pb-[clamp(2rem,1rem+3vw,4rem)] pt-[clamp(4.5rem,2.75rem+6vw,9rem)]">
       <div className="wrap">
-        <Index n="02" className="mb-10 min-[900px]:mb-14">
-          {services.sequenceIndex}
-        </Index>
+        <Kicker className="mb-10 min-[900px]:mb-14">{services.sequenceIndex}</Kicker>
         {services.items.map((s) => (
           <ServiceSection key={s.slug} s={s} />
         ))}

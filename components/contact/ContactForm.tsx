@@ -12,7 +12,6 @@ import {
   type ContactInput,
 } from "@/lib/contact";
 import { cx } from "@/lib/cx";
-import Arrow from "@/components/ui/Arrow";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -150,14 +149,14 @@ export default function ContactForm({ className }: { className?: string }) {
     }
   }
 
-  const card = cx("rounded-[1.25rem] bg-surface p-6 min-[640px]:p-10 min-[1200px]:p-12", className);
+  const card = cx("bg-surface p-6 ring-1 ring-rule min-[640px]:p-10 min-[1200px]:p-12", className);
 
   if (status === "success") {
     return (
       <div className={card} role="status" aria-live="polite">
         <span
           aria-hidden="true"
-          className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-mark text-mark-ink"
+          className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-accent text-accent"
         >
           <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none">
             <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -176,7 +175,6 @@ export default function ContactForm({ className }: { className?: string }) {
           className="btn btn-secondary mt-10"
         >
           <span>{copy.success.again}</span>
-          <Arrow />
         </button>
       </div>
     );
@@ -285,7 +283,6 @@ export default function ContactForm({ className }: { className?: string }) {
             className="btn btn-primary btn-lg w-full flex-none aria-disabled:cursor-wait aria-disabled:opacity-80 min-[640px]:w-auto"
           >
             <span>{submitting ? copy.submitting : copy.submit}</span>
-            {!submitting && <Arrow />}
           </button>
           <p
             role="status"

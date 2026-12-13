@@ -26,7 +26,7 @@ function Grid() {
           key={t}
           className={cx(
             "absolute inset-y-0 w-px",
-            t === GO_LIVE ? "border-l border-dashed border-fg" : "bg-rule",
+            t === GO_LIVE ? "border-l border-dashed border-fg-3" : "bg-rule",
             t === PHASES && "-translate-x-px",
             (t === 0 || t === PHASES) && "hidden min-[900px]:block",
           )}
@@ -38,7 +38,7 @@ function Grid() {
 }
 
 /**
- * Exhibit 01 on /services: the six services laid on one rollout, from before
+ * The rollout map on /services: the six services laid on one rollout, from before
  * the migration to after go-live. Each row is a list item whose title links to
  * the service and whose span is also given in text, so it reads without the
  * drawing.
@@ -53,14 +53,14 @@ export default function RolloutMap() {
         <div className="relative grid grid-cols-3">
           <Grid />
           {copy.phases.map((p, i) => (
-            <p key={p} className={cx("label relative pb-4 pl-3 pr-2 text-fg-3", i === 2 && "pl-4 text-fg")}>
+            <p key={p} className={cx("label relative pb-4 pl-3 pr-2 text-fg-3", i === 2 && "pl-4 text-fg-2")}>
               {p}
             </p>
           ))}
         </div>
       </div>
 
-      <ol className="border-t border-fg">
+      <ol className="border-t border-rule-strong">
         {services.items.map((s, i) => {
           const span = spans[s.slug];
           const notes = copy.annotations[s.slug] ?? [];
@@ -71,10 +71,10 @@ export default function RolloutMap() {
                 href={`#${s.slug}`}
                 className="group flex min-h-14 items-center gap-4 pt-4 min-[900px]:py-4"
               >
-                <span aria-hidden="true" className="label w-6 shrink-0 text-accent">
+                <span aria-hidden="true" className="w-6 shrink-0 text-small text-fg-3 tabular">
                   {s.n}
                 </span>
-                <span className="link-quiet text-small font-medium text-fg">{s.title}</span>
+                <span className="serif text-[1.0625rem] text-fg transition-colors group-hover:text-accent">{s.title}</span>
               </a>
               <p className="sr-only">{spanText(s.slug)}</p>
               <div aria-hidden="true" className="relative mt-1 h-11 min-[640px]:h-16 min-[900px]:mt-0 min-[900px]:h-[4.75rem]">
@@ -99,19 +99,19 @@ export default function RolloutMap() {
                 )}
                 {/* The span */}
                 <span
-                  className="absolute bottom-4 h-2.5 min-[640px]:bottom-5 rounded-full bg-accent min-[900px]:bottom-6"
+                  className="absolute bottom-[1.1rem] h-[3px] bg-accent min-[640px]:bottom-[1.35rem] min-[900px]:bottom-[1.6rem]"
                   style={{ left: pct(span.start), width: width(span.start, span.end), "--d": 200 + i * 110 } as React.CSSProperties}
                   data-grow-x=""
                 />
                 {span.tail !== undefined && (
                   <span
-                    className="absolute bottom-4 h-2.5 min-[640px]:bottom-5 rounded-r-full bg-mark min-[900px]:bottom-6"
+                    className="absolute bottom-[1.1rem] h-[3px] bg-rule-strong min-[640px]:bottom-[1.35rem] min-[900px]:bottom-[1.6rem]"
                     style={{ left: pct(span.end), width: width(span.end, span.tail), "--d": 1100 } as React.CSSProperties}
                     data-grow-x=""
                   />
                 )}
                 <span
-                  className="absolute bottom-4 h-2.5 min-[640px]:bottom-5 w-2.5 -translate-x-1/2 rounded-full bg-fg ring-4 ring-bg min-[900px]:bottom-6"
+                  className="absolute bottom-4 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-accent ring-4 ring-bg min-[640px]:bottom-5 min-[900px]:bottom-6"
                   style={{ left: pct(span.start) }}
                 />
               </div>
@@ -125,7 +125,7 @@ export default function RolloutMap() {
         <span className="hidden min-[900px]:block" />
         <div className="relative h-10">
           <span
-            className="label absolute top-3 -translate-x-1/2 whitespace-nowrap bg-bg px-2 text-fg"
+            className="label absolute top-3 -translate-x-1/2 whitespace-nowrap bg-bg px-2 text-fg-2"
             style={{ left: pct(GO_LIVE) }}
           >
             {copy.goLive}
@@ -136,11 +136,11 @@ export default function RolloutMap() {
       {/* Key */}
       <ul aria-hidden="true" className="label mt-4 flex flex-wrap gap-x-8 gap-y-2 text-fg-2">
         <li className="flex items-center gap-2.5">
-          <span className="h-2.5 w-7 rounded-full bg-accent" />
+          <span className="h-[3px] w-7 bg-accent" />
           {copy.key.service}
         </li>
         <li className="flex items-center gap-2.5">
-          <span className="h-2.5 w-7 rounded-r-full bg-mark" />
+          <span className="h-[3px] w-7 bg-rule-strong" />
           {copy.key.agents}
         </li>
       </ul>

@@ -81,10 +81,11 @@ governance guardrails, or week-to-week measurement.
 
 ## Aesthetic direction
 
-**Briefing.** The senior firm behind Advanta365: paper and ink grounds shared with
-the product, Advanta365's highlighter blue behind the words that matter, Newsreader
-statements, and arguments made visible as numbered exhibits. Award-grade craft with
-restraint. The full system is in `DESIGN.md`.
+**Counsel.** A quiet boutique advisory practice: warm paper and stone grounds, deep
+ink, one claret accent used sparingly, Source Serif 4 statements and Libre Franklin
+text. Proof (named clients in full, clearance, certifications, the conference talk)
+is set plainly and high on the page. The restraint of a private bank or senior law
+firm, never a startup. The full system is in `DESIGN.md`.
 
 ## Anti-references (do NOT look like these)
 
@@ -107,11 +108,16 @@ restraint. The full system is in `DESIGN.md`.
   citron and moss accents. Premium, but generic: it read as a well-made template and
   lacked a signature. Signal replaces it with one memorable idea (the line) and giant
   numerals.
-- **"Signal" (the direction this replaced):** black and white with one electric blue,
-  Bricolage Grotesque, a thin signal line down every page. Its hero headline was
-  hard to read and it looked weaker than its own product's site.
+- **"Signal":** black and white with one electric blue, Bricolage Grotesque, a thin
+  signal line down every page. Its hero headline was hard to read and it looked
+  weaker than its own product's site.
+- **"Briefing" (the direction Counsel replaced):** white and ink with Advanta365's
+  highlighter blue behind headline words, Geist and Geist Mono, pill buttons,
+  numbered "Exhibit" diagrams, giant numerals, a phone-signal-bars logo, and a giant
+  footer wordmark. Well built, but it read as a software startup: cheap and
+  low-end to a buyer looking for a senior firm.
 - **Generic SaaS / dev-tool slop:** purple gradients, three identical icon cards,
-  rounded-everything, glowing-neon-on-black with no restraint.
+  rounded-everything, pill buttons, monospace labels, glowing-neon-on-black.
 
 ## Strategic principles
 

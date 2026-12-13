@@ -1,6 +1,6 @@
 /**
  * About page copy. The hero (heading, lead, SEO) lives in `pages.about`;
- * clients, credentials, proof, and the founder live in `shared.ts`.
+ * clients, credentials, standing, and the founder live in `shared.ts`.
  *
  * Every line here restates the firm's published facts. No new claims.
  * "Microsoft 365" uses a non-breaking space in visible copy.
@@ -42,7 +42,6 @@ export const firm = {
 
 export const founder = {
   index: "Founder",
-  /** Caption under the typographic portrait. */
   contactLink: "Write to the firm",
   credentialsLabel: "Credentials held",
 };
@@ -52,8 +51,6 @@ export const credentialsSection = {
   heading: ["Certified, cleared,", "and on the record."],
   /** Column headers for the ledger. */
   columns: { title: "Credential", issuer: "Issued by", detail: "Detail" },
-  /** Which `proof` entries to set as giant numerals (by `mark`). */
-  numerals: ["30+", "II"],
 };
 
 export const clientsSection = {

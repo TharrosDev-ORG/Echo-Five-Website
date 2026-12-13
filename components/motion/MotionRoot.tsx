@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const SELECTOR = "[data-reveal], [data-lines], [data-sweep], [data-observe], [data-grow-x], [data-draw]";
+const SELECTOR = "[data-reveal], [data-lines], [data-observe], [data-grow-x], [data-draw]";
 
 /**
  * One IntersectionObserver for every scroll-in effect on the page. It adds

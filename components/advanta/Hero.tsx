@@ -1,58 +1,39 @@
 import { advanta } from "@/lib/content/advanta";
 import { pages } from "@/lib/content/pages";
 import Lines from "@/components/ui/Lines";
-import Mark from "@/components/ui/Mark";
 import Button from "@/components/ui/Button";
-import Desk from "@/components/advanta/Desk";
+import Kicker from "@/components/ui/Kicker";
+import DocStack from "@/components/advanta/DocStack";
 
 const page = pages.advanta365;
 
 /**
- * Opens the product page the way advanta365.com does: the headline with the
- * highlighter on "blank page.", the promise, both routes to the storefront,
- * and finished documents covering a blank page.
+ * Opens the product page: the headline, the promise, both routes to the
+ * storefront, and three of the toolkit's documents.
  */
 export default function Hero() {
   return (
-    <section aria-labelledby="advanta-hero-heading" className="tone-paper relative overflow-hidden pb-20 pt-32 min-[900px]:pb-28 min-[900px]:pt-40">
+    <section aria-labelledby="advanta-hero-heading" className="tone-paper pb-20 pt-36 min-[900px]:pb-28 min-[900px]:pt-44">
       <div className="wrap">
-        <div className="label flex flex-wrap justify-between gap-x-6 gap-y-1 text-fg-3" data-reveal="fade">
-          <p>
-            <span className="font-medium text-fg">{advanta.name}</span>
-            <span aria-hidden="true"> · </span>
-            <span className="sr-only">, </span>
-            {advanta.byline}
-          </p>
-          <p>{advanta.page.heroAside}</p>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <Kicker>
+            <span>
+              <span className="text-fg">{advanta.name}</span>
+              <span aria-hidden="true"> · </span>
+              <span className="sr-only">, </span>
+              {advanta.byline}
+            </span>
+          </Kicker>
+          <p className="label text-fg-3">{advanta.page.heroAside}</p>
         </div>
 
-        <div className="mt-10 grid gap-14 min-[900px]:mt-14 min-[1200px]:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] min-[1200px]:items-center min-[1200px]:gap-16">
+        <div className="mt-10 grid gap-16 min-[900px]:mt-14 min-[1100px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[1100px]:items-center min-[1100px]:gap-20">
           <div>
-            <Lines
-              as="h1"
-              id="advanta-hero-heading"
-              className="serif text-display"
-              lines={[
-                <span key="1" className="block">
-                  {page.heading[0]}
-                </span>,
-                <span key="2" className="block">
-                  a <Mark>{page.heading[1].replace(/^a /, "")}</Mark>
-                </span>,
-              ]}
-            />
-            <p
-              className="mt-10 max-w-[34rem] text-lead text-fg-2"
-              data-reveal=""
-              style={{ "--d": 300 } as React.CSSProperties}
-            >
+            <Lines as="h1" id="advanta-hero-heading" className="serif text-h1" lines={[...page.heading]} />
+            <p className="mt-8 max-w-[34rem] text-lead text-fg-2" data-reveal="" style={{ "--d": 150 } as React.CSSProperties}>
               {page.lead}
             </p>
-            <div
-              className="mt-10 flex flex-wrap gap-3"
-              data-reveal=""
-              style={{ "--d": 420 } as React.CSSProperties}
-            >
+            <div className="mt-10 flex flex-wrap gap-3" data-reveal="" style={{ "--d": 250 } as React.CSSProperties}>
               <Button href={advanta.urls.purchase} size="lg">
                 {advanta.cta.purchase}
               </Button>
@@ -62,7 +43,9 @@ export default function Hero() {
             </div>
           </div>
 
-          <Desk className="mx-auto max-w-[40rem]" />
+          <div className="tone-stone px-[7%] pb-[14%] pt-[7%]">
+            <DocStack className="mx-auto max-w-[36rem]" />
+          </div>
         </div>
       </div>
     </section>

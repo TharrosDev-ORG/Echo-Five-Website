@@ -15,9 +15,9 @@ const isDev = process.env.NODE_ENV === "development";
  * <base> hijacking, no posting forms off-site, no framing of this site.
  *
  * - style-src 'unsafe-inline': React renders `style` attributes (motion delays).
- * - img-src data: the paper-grain texture in globals.css is an SVG data URI.
- * - frame-src: the click-to-load talk player (components/site/Talk.tsx). Its
- *   poster is self-hosted, so no YouTube image host is needed.
+ * - img-src data: blob: allowed for inline images (none in use today).
+ * - frame-src: the click-to-load talk player (components/site/Talk.tsx). Until
+ *   it is pressed it shows a typeset card, so no YouTube image host is needed.
  * - form-action mailto: the contact form's no-JavaScript fallback posts to a
  *   mailto: link.
  * - Dev only: 'unsafe-eval' (React's dev tooling) and ws: (HMR).
