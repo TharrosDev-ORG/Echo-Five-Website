@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { homeMeta } from "@/lib/content/home";
 import Hero from "@/components/home/Hero";
-import ClientMarquee from "@/components/home/ClientMarquee";
+import Clients from "@/components/home/Clients";
 import Problem from "@/components/home/Problem";
 import ServicesIndex from "@/components/home/ServicesIndex";
 import Method from "@/components/home/Method";
-import Proof from "@/components/home/Proof";
 import AdvantaBand from "@/components/home/AdvantaBand";
 import Talk from "@/components/site/Talk";
 import Closing from "@/components/site/Closing";
@@ -20,13 +19,12 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <ClientMarquee />
+      <Clients />
       <Problem />
       <ServicesIndex />
       <Method />
-      <Proof />
+      <Talk tone="stone" />
       <AdvantaBand />
-      <Talk n="07" />
       <Closing />
     </>
   );

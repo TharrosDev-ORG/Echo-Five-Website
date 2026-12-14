@@ -2,8 +2,6 @@ import type { LegalDoc, LegalHeading } from "@/lib/content/legal";
 import { legalUi } from "@/lib/content/legal";
 import PageHero from "@/components/site/PageHero";
 import Closing from "@/components/site/Closing";
-import Exhibit from "@/components/ui/Exhibit";
-import Mark from "@/components/ui/Mark";
 import Rich from "@/components/legal/Rich";
 import Toc from "@/components/legal/Toc";
 
@@ -16,19 +14,12 @@ type Props = {
 
 /**
  * The long-form statement layout shared by Privacy and Accessibility: the
- * page hero, an "at a glance" exhibit, numbered sections with serif heads,
+ * page hero, an "at a glance" summary, numbered sections with serif heads,
  * and a table of contents that stays beside the text from 1200px.
  */
 export default function LegalPage({ index, heading, lead, doc }: Props) {
   const { last } = heading;
-  const lines = [
-    ...heading.lines,
-    <>
-      {last.before && <>{last.before} </>}
-      <Mark>{last.mark}</Mark>
-      {last.after && <> {last.after}</>}
-    </>,
-  ];
+  const lines = [...heading.lines, [last.before, last.mark, last.after].filter(Boolean).join(" ")];
   const toc = doc.sections.map(({ id, title }) => ({ id, title }));
 
   return (
@@ -48,8 +39,9 @@ export default function LegalPage({ index, heading, lead, doc }: Props) {
               move to a sticky column on the left. */}
           <article className="grid gap-14 min-[1200px]:grid-cols-[minmax(0,15rem)_minmax(0,42rem)] min-[1200px]:gap-x-[clamp(4rem,8vw,9rem)] min-[1200px]:gap-y-0">
             <div className="order-1 min-w-0 min-[1200px]:col-start-2 min-[1200px]:row-start-1">
-              <Exhibit n="01" title={doc.glance.title} note={doc.glance.note}>
-                <dl className="border-t border-rule">
+              <figure>
+                <figcaption className="serif mb-4 text-h4 text-fg">{doc.glance.title}</figcaption>
+                <dl className="border-t border-rule-strong">
                   {doc.glance.rows.map((row) => (
                     <div
                       key={row.term}
@@ -68,7 +60,8 @@ export default function LegalPage({ index, heading, lead, doc }: Props) {
                     </div>
                   ))}
                 </dl>
-              </Exhibit>
+                <p className="mt-4 text-small text-fg-3">{doc.glance.note}</p>
+              </figure>
             </div>
 
             <aside className="order-2 min-[1200px]:col-start-1 min-[1200px]:row-span-2 min-[1200px]:row-start-1">
@@ -83,9 +76,9 @@ export default function LegalPage({ index, heading, lead, doc }: Props) {
                   key={section.id}
                   id={section.id}
                   aria-labelledby={`${section.id}-heading`}
-                  className="mt-16 scroll-mt-28 border-t border-fg pt-6 first:mt-0 min-[900px]:mt-20 min-[1200px]:first:mt-20"
+                  className="mt-16 scroll-mt-28 border-t border-rule-strong pt-6 first:mt-0 min-[900px]:mt-20 min-[1200px]:first:mt-20"
                 >
-                  <p aria-hidden="true" className="label text-accent">
+                  <p aria-hidden="true" className="serif text-[1.125rem] text-accent tabular">
                     {String(i + 1).padStart(2, "0")}
                   </p>
                   <h2 id={`${section.id}-heading`} className="serif mt-5 text-h3 text-fg">

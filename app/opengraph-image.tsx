@@ -10,10 +10,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OgImage() {
-  const { before, mark, second } = hero.headline;
   return renderOgCard({
     eyebrow: "Microsoft 365 change management",
-    lines: [`${before} ${mark}`, second],
-    mark,
+    lines: hero.headline,
   });
 }

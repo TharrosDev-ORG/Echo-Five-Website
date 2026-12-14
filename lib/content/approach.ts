@@ -28,23 +28,6 @@ export const why = {
   close: "That is the part of a deployment we work on: the people.",
 };
 
-/**
- * Exhibit 01: the adoption gap. An illustrative diagram, not data: it shows
- * the shape of the problem described in `why`, and its note says so.
- */
-export const adoptionGap = {
-  title: "The adoption gap",
-  note: "Illustrative. The shape of use after go-live, with and without a plan for the people.",
-  axis: ["Announce", "Go-live", "90 days", "6 months", "1 year"],
-  yLabel: "Use of the new tools",
-  without: "Run as an IT project",
-  with: "Run with change management",
-  gap: "The adoption gap",
-  golive: "Go-live",
-  /** Text alternative for the whole figure. */
-  alt: "A line chart, illustrative only. Both lines rise toward go-live. After go-live, the line for a rollout run as an IT project falls back and flattens low, while the line for a rollout run with change management keeps rising and holds. The space between them is labelled the adoption gap.",
-};
-
 /** The Prosci ADKAR model. Stage names spell the acronym. */
 export const adkar = {
   index: "Method",
@@ -53,8 +36,7 @@ export const adkar = {
     "We run every engagement on the Prosci ADKAR model. Each person has to move through five stages in order, and a rollout stalls at whichever stage gets skipped.",
   cta: "See how we work",
   stagesLabel: "The five Prosci ADKAR stages, in order",
-  exhibitTitle: "Five stages, in order",
-  exhibitNote: "Prosci ADKAR. A rollout stalls at whichever stage gets skipped.",
+  note: "Prosci ADKAR. A rollout stalls at whichever stage gets skipped.",
   stages: [
     {
       key: "A",
@@ -114,8 +96,7 @@ export const engagement = {
 };
 
 /**
- * /approach only: the jump nav, section labels, and the captions for the
- * page's three exhibits. Built only from the content above and from
+ * /approach only: the jump nav, section labels, and captions. Built only from the content above and from
  * services.pairWithAdvanta (Advanta365 counts are the published ones).
  */
 export const approachPage = {
@@ -134,22 +115,14 @@ export const approachPage = {
      */
     headingLines: ["The licences get paid for.", "The old habits stay."],
     lead: "People route around the new tools, shadow systems creep back in, and the productivity that was promised never arrives.",
-    /** `why.pull`, split so the highlighter sits on the second sentence. */
+    /** `why.pull`, in its two sentences. */
     pullBefore: "The technology was never the hard part.",
     pullMark: "Getting thousands of people to work differently is.",
     failuresLabel: "Where it breaks",
     closeHref: "#method",
   },
-  method: {
-    /** Shown in the stage display before it starts tracking the reader. */
-    complete: "Awareness to reinforcement",
-    stage: "Stage",
-    of: "of",
-    model: "Prosci ADKAR",
-  },
   engagement: {
-    exhibitTitle: "Four steps, in order",
-    exhibitNote: "Illustrative. The order the work runs in, from the plan to the habit.",
+    note: "The order the work runs in, from the plan to the habit.",
     toolkit: {
       label: "Inside our engagements",
       body: "We use Advanta365, our change management and user adoption toolkit, inside our engagements: 59 playbooks, 130 ready-to-use templates, field guides, and training materials.",

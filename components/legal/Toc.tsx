@@ -38,7 +38,7 @@ export default function Toc({ items, label }: { items: readonly Item[]; label: s
 
   return (
     <nav aria-label={label}>
-      <p className="label border-t border-fg pt-3 text-fg">{label}</p>
+      <p className="label border-t border-rule-strong pt-3 text-fg-3">{label}</p>
       <ol className="mt-4">
         {items.map((item, i) => {
           const isActive = active === item.id;
@@ -55,7 +55,7 @@ export default function Toc({ items, label }: { items: readonly Item[]; label: s
                 <span
                   aria-hidden="true"
                   className={cx(
-                    "label w-6 flex-none transition-colors duration-300",
+                    "w-6 flex-none text-[0.8125rem] tabular transition-colors duration-300",
                     isActive ? "text-accent" : "text-fg-3 group-hover:text-accent",
                   )}
                 >

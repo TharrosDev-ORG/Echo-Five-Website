@@ -1,31 +1,28 @@
 import { advanta } from "@/lib/content/advanta";
+import Kicker from "@/components/ui/Kicker";
 
-/** Where the toolkit comes from, in three lines set large. */
+/** Where the toolkit comes from, in three ruled lines. */
 export default function Provenance() {
   return (
     <section aria-labelledby="advanta-provenance-heading" className="tone-paper band">
-      <div className="wrap">
-        <h2 id="advanta-provenance-heading" className="label flex items-center gap-3 text-fg-3">
-          <span aria-hidden="true" className="text-accent">
-            (06)
-          </span>
-          <span>{advanta.page.provenanceHeading}</span>
-        </h2>
-
-        <ol className="mt-12 border-t border-fg min-[900px]:mt-16">
+      <div className="wrap grid-12 gap-y-10">
+        <div className="col-span-12 min-[1100px]:col-span-4">
+          <Kicker as="h2" id="advanta-provenance-heading">
+            {advanta.page.provenanceHeading}
+          </Kicker>
+        </div>
+        <ol className="col-span-12 border-t border-rule-strong min-[1100px]:col-span-8 min-[1100px]:col-start-5">
           {advanta.provenance.map((line, i) => (
             <li
               key={line}
-              className="grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-4 border-b border-rule py-8 min-[900px]:grid-cols-[5rem_minmax(0,1fr)] min-[900px]:gap-x-8 min-[900px]:py-10"
+              className="grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-4 border-b border-rule py-7 min-[900px]:grid-cols-[4rem_minmax(0,1fr)] min-[900px]:py-9"
               data-reveal=""
-              style={{ "--d": i * 120 } as React.CSSProperties}
+              style={{ "--d": i * 100 } as React.CSSProperties}
             >
-              <span className="label text-accent" aria-hidden="true">
+              <span className="serif text-[1.125rem] text-accent tabular" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <p className="serif text-[clamp(2rem,1.2rem+3.4vw,5rem)] leading-[1.02] tracking-[-0.028em] text-fg">
-                {line.replace(/-/g, "-\u2060")}.
-              </p>
+              <p className="serif text-h2 text-fg">{line.replace(/-/g, "-\u2060")}.</p>
             </li>
           ))}
         </ol>

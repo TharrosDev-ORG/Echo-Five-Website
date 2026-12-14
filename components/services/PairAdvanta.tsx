@@ -1,9 +1,9 @@
 import { services } from "@/lib/content/services";
 import { advanta } from "@/lib/content/advanta";
-import Index from "@/components/ui/Index";
+import Kicker from "@/components/ui/Kicker";
 import Lines from "@/components/ui/Lines";
 import Button from "@/components/ui/Button";
-import { DocCover } from "@/components/exhibits/DocStack";
+import { DocCover } from "@/components/advanta/DocStack";
 
 const copy = services.pairWithAdvanta;
 const name = advanta.name;
@@ -13,21 +13,17 @@ const picks = ["Set the strategy", "Plan communications", "Build the training"]
   .map((phase) => advanta.freeSamples.find((d) => d.phase === phase))
   .filter((d): d is (typeof advanta.freeSamples)[number] => Boolean(d));
 
-const lay = [
-  { r: -5, y: 9 },
-  { r: 0, y: 0 },
-  { r: 5, y: 9 },
-];
+const lay = ["0%", "9%", "18%"];
 
-/** Night band: the firm's own toolkit, offered alongside the services. */
+/** Ink band: the firm's own toolkit, offered alongside the services. */
 export default function PairAdvanta() {
   return (
-    <section aria-labelledby="pair-heading" className="tone-night grain band overflow-hidden">
+    <section aria-labelledby="pair-heading" className="tone-ink band overflow-hidden">
       <div className="wrap">
-        <div className="grid items-center gap-16 min-[1200px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[1200px]:gap-20">
+        <div className="grid items-center gap-16 min-[1100px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[1100px]:gap-20">
           <div>
-            <Index n="04">{copy.index}</Index>
-            <p className="label mt-8 text-fg-3" data-reveal="fade">
+            <Kicker>{copy.index}</Kicker>
+            <p className="mt-8 text-small text-fg-3" data-reveal="fade">
               <span className="font-medium text-fg">{name}</span> · {advanta.byline}
             </p>
             <Lines
@@ -47,17 +43,15 @@ export default function PairAdvanta() {
             </div>
           </div>
 
-          <div aria-hidden="true" className="relative mx-auto flex w-full max-w-[38rem] justify-center gap-3 px-2 py-6 min-[640px]:gap-5">
+          <div aria-hidden="true" className="relative mx-auto grid w-full max-w-[36rem] grid-cols-3 items-start gap-[4%] pb-[10%]">
             {picks.map((doc, i) => (
               <div
                 key={doc.title}
-                className="min-w-0 flex-1"
+                className="min-w-0"
                 data-reveal=""
-                style={{ "--d": 150 + i * 110 } as React.CSSProperties}
+                style={{ "--d": 150 + i * 110, marginTop: lay[i] } as React.CSSProperties}
               >
-                <div style={{ transform: `translateY(${lay[i].y}%) rotate(${lay[i].r}deg)` }}>
-                  <DocCover doc={doc} />
-                </div>
+                <DocCover doc={doc} />
               </div>
             ))}
           </div>

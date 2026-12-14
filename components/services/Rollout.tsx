@@ -1,45 +1,39 @@
 import { services } from "@/lib/content/services";
-import Index from "@/components/ui/Index";
+import Kicker from "@/components/ui/Kicker";
 import Lines from "@/components/ui/Lines";
-import Mark from "@/components/ui/Mark";
-import Exhibit from "@/components/ui/Exhibit";
 import RolloutMap from "@/components/services/RolloutMap";
 
 const copy = services.rollout;
 
-/** Mist band: where the six services sit across one rollout (Exhibit 01). */
+/** Stone band: where the six services sit across one rollout. */
 export default function Rollout() {
   return (
-    <section aria-labelledby="rollout-heading" className="tone-mist band">
+    <section aria-labelledby="rollout-heading" className="tone-stone band">
       <div className="wrap">
         <div className="grid-12 gap-y-10">
-          <div className="col-span-12 min-[1200px]:col-span-7">
-            <Index n="01">{copy.index}</Index>
+          <div className="col-span-12 min-[1100px]:col-span-6">
+            <Kicker>{copy.index}</Kicker>
             <Lines
               as="h2"
               id="rollout-heading"
               className="serif mt-8 text-h2"
-              lines={[
-                copy.heading.first,
-                <>
-                  {copy.heading.before} <Mark>{copy.heading.mark}</Mark>
-                </>,
-                copy.heading.after,
-              ]}
+              lines={[copy.heading.first, `${copy.heading.before} ${copy.heading.mark} ${copy.heading.after}`]}
             />
           </div>
-          <div className="col-span-12 min-[1200px]:col-span-4 min-[1200px]:col-start-9 min-[1200px]:pt-14">
-            <p className="measure text-lead text-fg-2" data-reveal="">
+          <div className="col-span-12 min-[1100px]:col-span-5 min-[1100px]:col-start-8 min-[1100px]:pt-16">
+            <p className="text-lead text-fg-2" data-reveal="">
               {copy.intro}
             </p>
           </div>
         </div>
 
-        <Exhibit n="01" title={copy.exhibitTitle} note={copy.note} className="mt-16 min-[900px]:mt-24">
-          <div className="pt-8 min-[900px]:pt-12">
-            <RolloutMap />
-          </div>
-        </Exhibit>
+        <figure className="mt-16 min-[900px]:mt-24" data-observe="">
+          <figcaption className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <span className="serif text-h4 text-fg">{copy.mapTitle}</span>
+            <span className="text-small text-fg-3">{copy.note}</span>
+          </figcaption>
+          <RolloutMap />
+        </figure>
       </div>
     </section>
   );

@@ -1,8 +1,8 @@
 import { advanta } from "@/lib/content/advanta";
-import Index from "@/components/ui/Index";
+import Kicker from "@/components/ui/Kicker";
 import Lines from "@/components/ui/Lines";
 import Arrow from "@/components/ui/Arrow";
-import { DocCover } from "@/components/exhibits/DocStack";
+import { DocCover } from "@/components/advanta/DocStack";
 
 const meta = advanta.page.sampleMeta;
 
@@ -15,11 +15,11 @@ const meta = advanta.page.sampleMeta;
  */
 export default function Samples() {
   return (
-    <section aria-labelledby="advanta-samples-heading" className="tone-mist band">
+    <section aria-labelledby="advanta-samples-heading" className="tone-stone band">
       <div className="wrap">
         <div className="grid-12 gap-y-10">
-          <div className="col-span-12 min-[1200px]:col-span-6">
-            <Index n="05">{advanta.page.samplesIndex}</Index>
+          <div className="col-span-12 min-[1100px]:col-span-6">
+            <Kicker>{advanta.page.samplesIndex}</Kicker>
             <Lines
               as="h2"
               id="advanta-samples-heading"
@@ -27,8 +27,8 @@ export default function Samples() {
               lines={[advanta.freeSamplesHeading]}
             />
           </div>
-          <div className="col-span-12 min-[1200px]:col-span-5 min-[1200px]:col-start-8 min-[1200px]:pt-14">
-            <p className="measure text-lead text-fg-2" data-reveal="">
+          <div className="col-span-12 min-[1100px]:col-span-5 min-[1100px]:col-start-8 min-[1100px]:pt-16">
+            <p className="text-lead text-fg-2" data-reveal="">
               {advanta.freeSamplesIntro}
             </p>
           </div>
@@ -44,18 +44,18 @@ export default function Samples() {
             >
               <div
                 aria-hidden="true"
-                className="transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-translate-y-2 group-focus-within:-translate-y-2 motion-reduce:transition-none"
+                className="transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-translate-y-1 group-focus-within:-translate-y-1 motion-reduce:transition-none"
               >
                 <DocCover doc={doc} />
               </div>
 
               {/* The cover is decorative; this is its text for screen readers. */}
               <h3 className="sr-only">{doc.title}</h3>
-              <div className="mt-5">
+              <div className="mt-4">
                 <a
                   href={advanta.urls.samples}
                   rel="noopener"
-                  className="label inline-flex items-center gap-1.5 rounded-[3px] bg-mark px-2 py-1 text-mark-ink after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-[0.5rem] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-small font-medium text-fg after:absolute after:inset-0 after:content-[''] hover:text-accent focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent"
                 >
                   <span className="sr-only">{doc.title}: </span>
                   {advanta.page.sampleLinkLabel}
@@ -63,7 +63,7 @@ export default function Samples() {
                   <Arrow dir="up-right" />
                 </a>
               </div>
-              <dl className="mt-3 text-[0.875rem] leading-snug">
+              <dl className="mt-1 text-[0.875rem] leading-snug">
                 <div className="sr-only">
                   <dt>{meta.format}</dt>
                   <dd>{doc.format}</dd>

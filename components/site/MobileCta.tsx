@@ -43,7 +43,7 @@ export default function MobileCta() {
   return (
     <aside
       aria-label={mobileCta.label}
-      className="mobile-cta fixed inset-x-0 bottom-0 z-30 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-500 ease-[var(--ease-out-expo)] min-[900px]:hidden"
+      className="mobile-cta fixed inset-x-0 bottom-0 z-30 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-400 ease-[var(--ease-out-expo)] min-[900px]:hidden"
       style={{ transform: visible ? "none" : "translateY(130%)" }}
       aria-hidden={!visible}
       inert={!visible}
@@ -52,7 +52,7 @@ export default function MobileCta() {
         if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
       }}
     >
-      <div className="tone-paper rounded-full p-1.5 shadow-[0_12px_40px_-12px_rgb(11_13_18/0.45)] ring-1 ring-rule">
+      <div className="tone-paper p-1.5 shadow-[0_12px_32px_-16px_rgb(23_24_28/0.5)] ring-1 ring-rule">
         <Button href={mobileCta.href} className="w-full">
           {mobileCta.label}
         </Button>

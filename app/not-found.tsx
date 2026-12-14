@@ -12,14 +12,14 @@ export default function NotFound() {
   const t = notFoundPage;
   return (
     <StatusPage
-      code={`Exhibit ${t.code}`}
+      code={t.code}
       caption={t.caption}
       captionNote={t.captionNote}
       heading={t.heading}
       body={t.body}
       moreLabel={t.moreLabel}
       figure={
-        <p className="serif tabular text-[clamp(9rem,3rem+26vw,28rem)] leading-[0.86] tracking-[-0.05em] text-fg">
+        <p className="serif tabular text-[clamp(7rem,3rem+16vw,16rem)] leading-[0.9] tracking-[-0.03em] text-fg">
           {t.code}
         </p>
       }

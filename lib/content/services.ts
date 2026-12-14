@@ -90,13 +90,13 @@ export const services = {
   /** /services: the six services in full. */
   sequenceIndex: "The six services",
   whereLabel: "Where it sits",
-  /** /services: Exhibit 01. Every annotation restates a service body above. */
+  /** /services: the rollout map. Every annotation restates a service body above. */
   rollout: {
     index: "Across a rollout",
     heading: { first: "From before the migration", before: "starts to", mark: "long after", after: "we step away." },
     intro:
       "Each service has a place in the rollout. The adoption plan is built before anything moves. Communications and training carry people through the change. Embedded change agents keep adoption holding once we leave.",
-    exhibitTitle: "Where each service sits across a rollout",
+    mapTitle: "Where each service sits across a rollout",
     note: "Illustrative. Drawn from the service descriptions on this page.",
     serviceLabel: "Service",
     phases: ["Before migration", "Migration", "After go-\u2060live"],

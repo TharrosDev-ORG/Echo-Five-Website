@@ -1,78 +1,72 @@
 @import "tailwindcss";
 
 /* ================================================================== *
- * Echofive Solutions: "Briefing"
+ * Echofive Solutions: "Counsel"
  *
- * The senior firm behind Advanta365. Paper and ink grounds shared with
- * the product, one highlighter blue (#86C1FF, also Advanta365's) laid
- * behind the words that matter, and one action blue for links and data.
- * Newsreader for statements, Geist for reading, Geist Mono for labels
- * and figures. Arguments are made visible as numbered exhibits.
+ * A quiet boutique advisory practice. Warm paper and stone grounds, deep
+ * ink, one claret accent used sparingly (links, focus, small rules). Source
+ * Serif 4 for statements, Libre Franklin for reading and labels. No
+ * monospace, no highlighter, no saturated fills, no gradients.
  *
- * Surfaces: every band sets `tone-paper`, `tone-mist` or `tone-night`.
+ * Surfaces: every band sets `tone-paper`, `tone-stone` or `tone-ink`.
  * Components only use the semantic colors (`bg`, `fg`, `fg-2`, `fg-3`,
- * `rule`, `accent`, `mark`, `surface`), so they adapt to any tone.
+ * `rule`, `rule-strong`, `accent`, `surface`), so they adapt to any tone.
  * See DESIGN.md.
  * ================================================================== */
 
 @layer base {
 :root,
 .tone-paper {
-  --bg: #ffffff;
-  --surface: #f4f5f8;
-  --surface-2: #eceef3;
-  --fg: #0b0d12;
-  --fg-2: #3a3f4c; /* 10.9:1 on white */
-  --fg-3: #5b6173; /* 6.17:1 on white, 5.66:1 on mist */
-  --rule: #dadde4;
-  --rule-strong: #b9bdc8;
-  --accent: #2348f5; /* 6.33:1 on white */
+  --bg: #f8f6f1;
+  --surface: #ffffff;
+  --surface-2: #efebe3;
+  --fg: #17181c; /* 16.4:1 on paper */
+  --fg-2: #44464d; /* 8.7:1 */
+  --fg-3: #64656c; /* 5.4:1 on paper, 4.9:1 on stone */
+  --rule: #ddd6ca;
+  --rule-strong: #b5ac9e;
+  --accent: #7a2331; /* claret, 9.2:1 on paper */
   --accent-ink: #ffffff;
-  --mark: #86c1ff; /* highlighter, shared with Advanta365 */
-  --mark-ink: #0b0d12;
-  --btn: #0b0d12;
-  --btn-ink: #ffffff;
-  --btn-hover: #2348f5;
+  --btn: #17181c;
+  --btn-ink: #f8f6f1;
+  --btn-hover: #7a2331;
   --btn-hover-ink: #ffffff;
   --field: #ffffff;
-  --field-rule: #70758a; /* 4.7:1, so an empty input is visible at rest */
-  --danger: #a32b1d;
+  --field-rule: #7c7a75; /* 4.0:1, so an empty input is visible at rest */
+  --danger: #9e2a1e;
 }
 
-.tone-mist {
-  --bg: #f4f5f8;
-  --surface: #ffffff;
-  --surface-2: #eceef3;
-  --rule: #d5d8e0;
+.tone-stone {
+  --bg: #efebe3;
+  --surface: #f8f6f1;
+  --surface-2: #e6e1d7;
+  --rule: #d3cbbe;
+  --rule-strong: #b0a798;
 }
 
-.tone-night {
-  --mark-h: 1.04em;
-  --mark-y: 58%;
-  --bg: #0b0d12;
-  --surface: #141823;
-  --surface-2: #1c2130;
-  --fg: #f4f5f8;
-  --fg-2: #c3c8d4; /* 12.4:1 */
-  --fg-3: #959bad; /* 7.0:1 */
-  --rule: #262b39;
-  --rule-strong: #3a4052;
-  --accent: #86c1ff; /* 10.26:1 */
-  --accent-ink: #0b0d12;
-  --mark: #86c1ff;
-  --mark-ink: #0b0d12;
-  --btn: #ffffff;
-  --btn-ink: #0b0d12;
-  --btn-hover: #86c1ff;
-  --btn-hover-ink: #0b0d12;
-  --field: #141823;
-  --field-rule: #6b7186;
-  --danger: #ff9b8a;
+.tone-ink {
+  --bg: #17181c;
+  --surface: #1f2025;
+  --surface-2: #26272c;
+  --fg: #f3f0ea; /* 15.6:1 */
+  --fg-2: #c9c6bf; /* 10.4:1 */
+  --fg-3: #9c9a94; /* 6.3:1 */
+  --rule: #2e2f35;
+  --rule-strong: #45464d;
+  --accent: #d8b79a; /* sand, 9.4:1 */
+  --accent-ink: #17181c;
+  --btn: #f3f0ea;
+  --btn-ink: #17181c;
+  --btn-hover: #d8b79a;
+  --btn-hover-ink: #17181c;
+  --field: #1f2025;
+  --field-rule: #77756f;
+  --danger: #f0a596;
 }
 
 .tone-paper,
-.tone-mist,
-.tone-night {
+.tone-stone,
+.tone-ink {
   background-color: var(--bg);
   color: var(--fg);
 }
@@ -89,50 +83,47 @@
   --color-rule-strong: var(--rule-strong);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
-  --color-mark: var(--mark);
-  --color-mark-ink: var(--mark-ink);
   --color-danger: var(--danger);
 
-  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-serif: var(--font-source-serif), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-franklin), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 @theme {
   /* Fixed brand colors, for the few places that must not follow the tone. */
-  --color-ink: #0b0d12;
-  --color-paper: #ffffff;
-  --color-mist: #f4f5f8;
-  --color-blue: #2348f5;
-  --color-sky: #86c1ff;
+  --color-ink: #17181c;
+  --color-paper: #f8f6f1;
+  --color-stone: #efebe3;
+  --color-claret: #7a2331;
+  --color-sand: #d8b79a;
 
-  /* Type scale. Serif sizes pair with `font-serif`; see DESIGN.md. */
-  --text-hero: clamp(3.25rem, 1.15rem + 8.4vw, 10.5rem);
-  --text-hero--line-height: 0.9;
-  --text-hero--letter-spacing: -0.035em;
-  --text-display: clamp(2.75rem, 1.4rem + 5.2vw, 7rem);
-  --text-display--line-height: 0.95;
-  --text-display--letter-spacing: -0.03em;
-  --text-h1: clamp(2.5rem, 1.55rem + 3.8vw, 5.25rem);
-  --text-h1--line-height: 1;
-  --text-h1--letter-spacing: -0.028em;
-  --text-h2: clamp(2rem, 1.45rem + 2.2vw, 3.75rem);
-  --text-h2--line-height: 1.04;
-  --text-h2--letter-spacing: -0.022em;
-  --text-h3: clamp(1.5rem, 1.3rem + 0.8vw, 2.125rem);
-  --text-h3--line-height: 1.12;
-  --text-h3--letter-spacing: -0.015em;
-  --text-h4: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
+  /* Type scale. Serif sizes pair with `serif`; see DESIGN.md. */
+  --text-hero: clamp(2.75rem, 1.55rem + 4.4vw, 5.75rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.022em;
+  --text-display: clamp(2.375rem, 1.55rem + 3.1vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: clamp(2.375rem, 1.6rem + 2.9vw, 4.25rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: clamp(1.875rem, 1.45rem + 1.6vw, 3rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: clamp(1.375rem, 1.22rem + 0.55vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h4: clamp(1.1875rem, 1.13rem + 0.22vw, 1.3125rem);
   --text-h4--line-height: 1.3;
-  --text-h4--letter-spacing: -0.01em;
-  --text-lead: clamp(1.125rem, 1.05rem + 0.32vw, 1.375rem);
-  --text-lead--line-height: 1.5;
+  --text-h4--letter-spacing: -0.005em;
+  --text-lead: clamp(1.125rem, 1.07rem + 0.22vw, 1.25rem);
+  --text-lead--line-height: 1.6;
   --text-body: 1.0625rem;
-  --text-body--line-height: 1.62;
+  --text-body--line-height: 1.65;
   --text-small: 0.9375rem;
-  --text-small--line-height: 1.55;
+  --text-small--line-height: 1.6;
   --text-label: 0.8125rem;
-  --text-label--line-height: 1.35;
+  --text-label--line-height: 1.4;
   --text-label--letter-spacing: 0.01em;
 
   /* Motion */
@@ -153,7 +144,7 @@
     text-size-adjust: 100%;
     color-scheme: light;
     scroll-padding-top: 6rem;
-    background: #ffffff;
+    background: #f8f6f1;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -168,7 +159,6 @@
     line-height: var(--text-body--line-height);
     color: var(--fg);
     background: var(--bg);
-    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -189,14 +179,14 @@
   }
 
   ::selection {
-    background: #86c1ff;
-    color: #0b0d12;
+    background: #e8d6c4;
+    color: #17181c;
   }
 
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 1px;
   }
 
   a {
@@ -223,16 +213,16 @@
 
 @utility wrap {
   width: 100%;
-  max-width: 92rem;
+  max-width: 84rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 0.6rem + 2.6vw, 4rem);
+  padding-inline: clamp(1.25rem, 0.5rem + 3vw, 4rem);
 }
 
 @utility wrap-narrow {
   width: 100%;
-  max-width: 64rem;
+  max-width: 60rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 0.6rem + 2.6vw, 4rem);
+  padding-inline: clamp(1.25rem, 0.5rem + 3vw, 4rem);
 }
 
 /* 12-column grid that collapses to one column under 900px. */
@@ -243,11 +233,11 @@
 }
 
 @utility band {
-  padding-block: clamp(5rem, 3rem + 7vw, 11rem);
+  padding-block: clamp(4.5rem, 2.75rem + 6vw, 9rem);
 }
 
 @utility band-tight {
-  padding-block: clamp(3.5rem, 2.5rem + 4vw, 7rem);
+  padding-block: clamp(3.5rem, 2.5rem + 3.5vw, 6rem);
 }
 
 /* ------------------------------------------------------------------ *
@@ -261,14 +251,35 @@
   font-feature-settings: "kern", "liga", "lnum";
 }
 
-/* Small mono label: section indexes, exhibit captions, metadata. */
+/* Small sans label: kickers, captions, metadata. Sentence case. */
 @utility label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
   letter-spacing: var(--text-label--letter-spacing);
-  font-weight: 450;
-  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Section kicker: a short accent rule, then a small sans label. */
+@utility kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: 0.02em;
+  font-weight: 500;
+  color: var(--fg-2);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 1.75rem;
+    height: 1px;
+    background: var(--accent);
+  }
 }
 
 @utility measure {
@@ -281,128 +292,69 @@
 
 @layer components {
 /* ------------------------------------------------------------------ *
- * Highlighter: the mark shared with Advanta365. `<Mark>` wraps words;
- * with JS and motion allowed, it sweeps in when it scrolls into view.
- * ------------------------------------------------------------------ */
-
-.mark {
-  background-image: linear-gradient(var(--mark), var(--mark));
-  background-repeat: no-repeat;
-  background-size: 100% var(--mark-h, 0.72em);
-  background-position: 0 var(--mark-y, 70%);
-  color: var(--mark-ink);
-  padding-inline: 0.06em;
-  margin-inline: -0.06em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .js .mark[data-sweep] {
-    background-size: 0% var(--mark-h, 0.72em);
-    transition: background-size 1.1s var(--ease-out-expo) 0.25s;
-  }
-  .js .mark[data-sweep].is-in {
-    background-size: 100% var(--mark-h, 0.72em);
-  }
-}
-
-/* ------------------------------------------------------------------ *
  * Links
  * ------------------------------------------------------------------ */
 
-/* Inline text link with a drawn underline. */
+/* Inline text link: a fine underline that takes the accent on hover. */
 .link {
   color: var(--fg);
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 100% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--rule-strong);
   transition:
-    background-size 0.45s var(--ease-out-expo),
-    color 0.2s;
-  padding-bottom: 0.08em;
+    color 0.2s,
+    text-decoration-color 0.2s;
 }
 
 .link:hover {
   color: var(--accent);
-  animation: link-redraw 0.6s var(--ease-out-expo);
+  text-decoration-color: currentColor;
 }
 
-@keyframes link-redraw {
-  0% {
-    background-size: 0% 1px;
-    background-position: 100% 100%;
-  }
-  1% {
-    background-position: 0 100%;
-  }
-  100% {
-    background-size: 100% 1px;
-  }
-}
-
-/* Underline that draws in on hover, for nav and quiet links. */
+/* Quiet link for navigation: the underline appears on hover and when current. */
 .link-quiet {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.45s var(--ease-out-expo);
-  padding-bottom: 0.1em;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+  text-decoration-color: transparent;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
 }
 
-.link-quiet:hover,
+.link-quiet:hover {
+  text-decoration-color: var(--rule-strong);
+}
+
 .link-quiet[aria-current="page"] {
-  background-size: 100% 1px;
+  text-decoration-color: var(--accent);
 }
 
 /* ------------------------------------------------------------------ *
- * Buttons
+ * Buttons: square, solid or ruled, a plain colour change on hover.
  * ------------------------------------------------------------------ */
 
 .btn {
-  --btn-pad-x: 1.375rem;
-  position: relative;
-  isolation: isolate;
+  --btn-pad-x: 1.5rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  min-height: 3.25rem;
+  gap: 0.625rem;
+  min-height: 3.125rem;
   padding: 0.75rem var(--btn-pad-x);
-  border-radius: 999px;
+  border-radius: 2px;
   font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 550;
+  font-size: 0.9375rem;
+  font-weight: 500;
   line-height: 1.2;
-  letter-spacing: -0.005em;
+  letter-spacing: 0.01em;
   white-space: nowrap;
-  overflow: hidden;
   cursor: pointer;
   transition:
-    color 0.35s var(--ease-out-expo),
-    border-color 0.35s var(--ease-out-expo),
-    transform 0.35s var(--ease-out-expo);
-}
-
-/* Fill that rises from below on hover. */
-.btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  transform: translateY(101%);
-  transition: transform 0.5s var(--ease-out-expo);
-}
-
-.btn:hover::before {
-  transform: translateY(0);
-}
-
-.btn:active {
-  transform: scale(0.98);
+    background-color 0.25s,
+    color 0.25s,
+    box-shadow 0.25s;
 }
 
 .btn-primary {
@@ -410,11 +362,8 @@
   color: var(--btn-ink);
 }
 
-.btn-primary::before {
-  background: var(--btn-hover);
-}
-
 .btn-primary:hover {
+  background: var(--btn-hover);
   color: var(--btn-hover-ink);
 }
 
@@ -423,66 +372,46 @@
   box-shadow: inset 0 0 0 1px var(--rule-strong);
 }
 
-.btn-secondary::before {
-  background: var(--fg);
-}
-
 .btn-secondary:hover {
-  color: var(--bg);
   box-shadow: inset 0 0 0 1px var(--fg);
 }
 
 .btn-lg {
-  min-height: 3.75rem;
-  --btn-pad-x: 1.75rem;
-  font-size: 1.0625rem;
+  min-height: 3.5rem;
+  --btn-pad-x: 1.875rem;
+  font-size: 1rem;
 }
 
 .btn-sm {
   min-height: 2.75rem;
   --btn-pad-x: 1.125rem;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 
-/* The arrow inside buttons and arrow links slides out and back in. */
+/* A small arrow that nudges forward when its link is hovered. */
 .arrow {
-  position: relative;
-  display: inline-grid;
-  width: 1.1em;
-  height: 1.1em;
-  overflow: hidden;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
   flex: none;
+  transition: transform 0.3s var(--ease-out-expo);
 }
 
 .arrow > svg {
-  grid-area: 1 / 1;
   width: 100%;
   height: 100%;
-  transition: transform 0.5s var(--ease-out-expo);
 }
 
-.arrow > svg + svg {
-  transform: translateX(-120%);
+:is(a, button):hover .arrow {
+  transform: translateX(3px);
 }
 
-:is(a, button):hover .arrow > svg:first-child {
-  transform: translateX(120%);
+:is(a, button):hover .arrow-up-right {
+  transform: translate(2px, -2px);
 }
 
-:is(a, button):hover .arrow > svg + svg {
-  transform: translateX(0);
-}
-
-.arrow-down > svg + svg {
-  transform: translateY(-120%);
-}
-
-:is(a, button):hover .arrow-down > svg:first-child {
-  transform: translateY(120%);
-}
-
-:is(a, button):hover .arrow-down > svg + svg {
-  transform: translateY(0);
+:is(a, button):hover .arrow-down {
+  transform: translateY(3px);
 }
 
 /* ------------------------------------------------------------------ *
@@ -491,12 +420,13 @@
  * ------------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
+  .js [data-reveal],
+  .js [data-lines] {
     opacity: 0;
-    transform: translateY(1.75rem);
+    transform: translateY(0.75rem);
     transition:
-      opacity 1s var(--ease-out-expo),
-      transform 1.2s var(--ease-out-expo);
+      opacity 0.9s var(--ease-out-expo),
+      transform 1s var(--ease-out-expo);
     transition-delay: calc(var(--d, 0) * 1ms);
   }
 
@@ -504,36 +434,17 @@
     transform: none;
   }
 
-  .js [data-reveal].is-in {
+  .js [data-reveal].is-in,
+  .js [data-lines].is-in {
     opacity: 1;
     transform: none;
   }
 
-  /* Line-by-line rise for display headings: each `.line > span` slides up
-     from behind a clip. */
-  .js [data-lines] .line {
-    overflow: clip;
-    overflow-clip-margin: 0.2em;
-    padding-bottom: 0.06em;
-    margin-bottom: -0.06em;
-  }
-
-  .js [data-lines] .line > span {
-    display: block;
-    transform: translateY(105%);
-    transition: transform 1.25s var(--ease-out-expo);
-    transition-delay: calc(var(--i, 0) * 90ms + var(--d, 0) * 1ms);
-  }
-
-  .js [data-lines].is-in .line > span {
-    transform: none;
-  }
-
-  /* Drawn strokes in exhibits: `pathLength="1"` on the element. */
+  /* Drawn strokes in diagrams: `pathLength="1"` on the element. */
   .js [data-draw] {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    transition: stroke-dashoffset 2.2s var(--ease-in-out-quint);
+    transition: stroke-dashoffset 1.6s var(--ease-in-out-quint);
     transition-delay: calc(var(--d, 0) * 1ms);
   }
 
@@ -552,12 +463,11 @@
     opacity: 1;
   }
 
-  /* Bars in exhibits grow from their baseline. */
   .js [data-grow] {
     transform: scaleY(0);
     transform-box: fill-box;
     transform-origin: 50% 100%;
-    transition: transform 1.4s var(--ease-out-expo);
+    transition: transform 1.2s var(--ease-out-expo);
     transition-delay: calc(var(--d, 0) * 1ms);
   }
 
@@ -568,7 +478,7 @@
   .js [data-grow-x] {
     transform: scaleX(0);
     transform-origin: 0 50%;
-    transition: transform 1.4s var(--ease-out-expo);
+    transition: transform 1.2s var(--ease-out-expo);
     transition-delay: calc(var(--d, 0) * 1ms);
   }
 
@@ -585,42 +495,6 @@
 }
 
 /* ------------------------------------------------------------------ *
- * Marquee
- * ------------------------------------------------------------------ */
-
-.marquee {
-  --gap: clamp(2.5rem, 1.5rem + 3vw, 5rem);
-  display: flex;
-  gap: var(--gap);
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  flex: none;
-  gap: var(--gap);
-  min-width: 100%;
-  justify-content: space-around;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .marquee-track {
-    animation: marquee 60s linear infinite;
-  }
-  .marquee:hover .marquee-track,
-  .marquee[data-paused="true"] .marquee-track {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(calc(-100% - var(--gap)));
-  }
-}
-
-/* ------------------------------------------------------------------ *
  * Site chrome
  * ------------------------------------------------------------------ */
 
@@ -630,9 +504,9 @@
   left: 0.75rem;
   z-index: 100;
   padding: 0.75rem 1rem;
-  background: #0b0d12;
-  color: #fff;
-  border-radius: 0.5rem;
+  background: #17181c;
+  color: #f8f6f1;
+  border-radius: 2px;
   transform: translateY(-200%);
   transition: transform 0.2s;
 }
@@ -641,18 +515,15 @@
   transform: none;
 }
 
-/* Header hides while reading down and returns on the way up. */
+/* Header: a solid paper ground once the page scrolls; it hides while
+   reading down and returns on the way up. */
 .site-header {
   transition:
-    transform 0.6s var(--ease-out-expo),
-    background-color 0.3s,
+    transform 0.5s var(--ease-out-expo),
     box-shadow 0.3s;
 }
 
 .site-header[data-scrolled="true"] {
-  background-color: rgb(255 255 255 / 0.86);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
-  backdrop-filter: saturate(1.4) blur(14px);
   box-shadow: 0 1px 0 var(--rule);
 }
 
@@ -668,40 +539,19 @@
   }
 }
 
-/* Scroll progress hairline in the header. */
-.scroll-progress {
-  transform-origin: 0 50%;
-  transform: scaleX(var(--progress, 0));
-}
-
-@supports (animation-timeline: scroll()) {
-  .scroll-progress {
-    animation: progress linear both;
-    animation-timeline: scroll(root block);
-  }
-  @keyframes progress {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-}
-
 /* ------------------------------------------------------------------ *
  * Forms
  * ------------------------------------------------------------------ */
 
 .field {
   width: 100%;
-  min-height: 3.5rem;
-  padding: 0.95rem 1.1rem;
+  min-height: 3.375rem;
+  padding: 0.9rem 1rem;
   font: inherit;
   color: var(--fg);
   background: var(--field);
   border: 1px solid var(--field-rule);
-  border-radius: 0.75rem;
+  border-radius: 2px;
   transition:
     border-color 0.2s,
     box-shadow 0.2s;
@@ -718,7 +568,7 @@
 .field:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .field[aria-invalid="true"] {
@@ -729,57 +579,26 @@ textarea.field {
   min-height: 10rem;
   resize: vertical;
 }
-
-/* ------------------------------------------------------------------ *
- * Grain: a near-invisible paper texture on night bands, for depth.
- * ------------------------------------------------------------------ */
-
-.grain {
-  position: relative;
-  isolation: isolate;
 }
 
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* A fine blueprint grid for exhibit backgrounds. */
-.blueprint {
-  background-image:
-    linear-gradient(var(--rule) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-position: -1px -1px;
-}
-}
-
-/* Page enter (app/template.tsx). */
+/* Page enter (app/template.tsx): a short fade. */
 @media (prefers-reduced-motion: no-preference) {
   .js .page-enter {
-    animation: page-enter 0.9s var(--ease-out-expo) both;
+    animation: page-enter 0.6s ease-out both;
   }
 }
 
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(12px);
   }
 }
 
-/* Reduced motion: hover and chrome movement (fills, arrows, underline
-   redraw, header slide, CTA bar) switch state instantly. Unlayered so it
-   also wins over Tailwind transition utilities. */
+/* Reduced motion: hover and chrome movement switch state instantly.
+   Unlayered so it also wins over Tailwind transition utilities. */
 @media (prefers-reduced-motion: reduce) {
   .btn,
-  .btn::before,
-  .arrow > svg,
+  .arrow,
   .link,
   .link-quiet,
   .site-header,
@@ -788,17 +607,13 @@ textarea.field {
     transition: none;
   }
 
-  .link:hover {
-    animation: none;
-  }
-
-  .btn:active {
+  :is(a, button):hover .arrow {
     transform: none;
   }
 }
 
 /* Windows High Contrast / forced colors: keep the shapes that colour alone
-   was drawing (button edges, the highlighter, link underlines). */
+   was drawing (button edges, link underlines). */
 @media (forced-colors: active) {
   .btn,
   .skip-link {
@@ -808,15 +623,11 @@ textarea.field {
   .link,
   .link-quiet:hover,
   .link-quiet[aria-current="page"] {
-    background-image: none;
-    text-decoration: underline;
+    text-decoration-color: currentColor;
   }
 
-  .mark {
-    forced-color-adjust: none;
-    background-image: none;
-    background-color: Mark;
-    color: MarkText;
+  .kicker::before {
+    background: CanvasText;
   }
 
   .site-header[data-scrolled="true"] {
@@ -834,7 +645,7 @@ textarea.field {
 
   /* Everything prints as if it had scrolled into view. */
   [data-reveal],
-  [data-lines] .line > span,
+  [data-lines],
   [data-fade],
   [data-grow],
   [data-grow-x],
@@ -848,9 +659,8 @@ textarea.field {
     stroke-dashoffset: 0 !important;
   }
 
-  .tone-night,
-  .btn-primary,
-  .mark {
+  .tone-ink,
+  .btn-primary {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

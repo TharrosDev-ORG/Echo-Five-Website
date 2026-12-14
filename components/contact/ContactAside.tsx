@@ -14,7 +14,7 @@ export default function ContactAside() {
         <h2 id="next-heading" className="serif text-h3">
           {contact.stepsHeading}
         </h2>
-        <ol className="mt-8 border-t border-fg">
+        <ol className="mt-8 border-t border-rule-strong">
           {contact.steps.map((s, i) => (
             <li
               key={s.n}
@@ -22,7 +22,7 @@ export default function ContactAside() {
               data-reveal=""
               style={{ "--d": i * 90 } as React.CSSProperties}
             >
-              <span aria-hidden="true" className="serif text-[2.25rem] leading-[0.9] text-accent">
+              <span aria-hidden="true" className="serif text-[1.5rem] leading-none text-accent tabular">
                 {s.n}
               </span>
               <div>
@@ -43,10 +43,10 @@ export default function ContactAside() {
           href={mailtoBook}
           className="group mt-6 inline-flex max-w-full items-center gap-3 text-fg"
         >
-          <span className="serif link break-all text-[clamp(1.75rem,1.35rem+1.5vw,2.5rem)] leading-[1.15] tracking-[-0.02em]">
+          <span className="serif link break-all text-[clamp(1.5rem,1.25rem+1vw,2.125rem)] leading-[1.2]">
             {site.email}
           </span>
-          <Arrow dir="up-right" className="h-6 w-6" />
+          <Arrow dir="up-right" className="h-5 w-5" />
         </a>
       </section>
 
@@ -54,14 +54,14 @@ export default function ContactAside() {
         <h2 id="creds-heading" className="label text-fg-3">
           {contact.credentialsHeading}
         </h2>
-        <ul className="mt-4 border-t border-rule">
+        <ul className="mt-4 border-t border-rule-strong">
           {credentials.items.map((c) => (
             <li
               key={c.title}
               className="flex flex-col gap-0.5 border-b border-rule py-3"
             >
               <span className="text-small font-medium text-fg">{c.title}</span>
-              <span className="label text-fg-3">{c.issuer}</span>
+              <span className="text-[0.8125rem] text-fg-3">{c.issuer}</span>
             </li>
           ))}
         </ul>

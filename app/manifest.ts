@@ -18,8 +18,8 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "en-CA",
     dir: "ltr",
     categories: ["business"],
-    background_color: "#FFFFFF",
-    theme_color: "#FFFFFF",
+    background_color: "#F8F6F1",
+    theme_color: "#F8F6F1",
     icons: [
       { src: "/icon.svg", type: "image/svg+xml", sizes: "any", purpose: "any" },
       { src: "/apple-icon.png", type: "image/png", sizes: "180x180", purpose: "any" },

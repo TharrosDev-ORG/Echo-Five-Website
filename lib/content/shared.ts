@@ -50,15 +50,11 @@ export const footer = {
 };
 
 export const ui = {
-  homeLabel: "Echofive home",
+  homeLabel: "Echofive Solutions, home",
   menuOpen: "Menu",
   menuClose: "Close",
   menuLabel: "Site menu",
   drawerEmailPrefix: "Or email",
-  marqueePause: "Pause",
-  marqueePlay: "Play",
-  marqueePauseLabel: "Pause the scrolling client names",
-  marqueePlayLabel: "Play the scrolling client names",
 };
 
 /** The fixed bottom bar on small screens. */
@@ -71,8 +67,9 @@ export const mobileCta = { label: "Start a conversation", href: "/contact" };
 
 export const clients = {
   heading: "Clients",
-  marqueeHeading: "Trusted across the Government of Canada, Crown corporations, and enterprise",
-  fullListLink: "See the full client list",
+  homeIndex: "Clients",
+  homeHeading: "Trusted across the Government of Canada, Crown corporations, and enterprise",
+  homeLink: "About the firm",
   intro:
     "More than thirty years of department-wide rollouts across national security, Crown corporations, and the private sector.",
   groups: [
@@ -135,11 +132,6 @@ export const credentials = {
       issuer: "Prosci",
     },
     {
-      title: "Microsoft 365 Certified: Fundamentals",
-      detail: "Platform certification",
-      issuer: "Microsoft",
-    },
-    {
       title: "Secret Level II Security Clearance",
       detail: "Cleared for federal engagements",
       issuer: "Government of Canada",
@@ -154,18 +146,22 @@ export const credentials = {
       detail: "Learning program leadership",
       issuer: "Langevin",
     },
+    {
+      title: "Microsoft 365 Certified: Fundamentals",
+      detail: "Platform certification",
+      issuer: "Microsoft",
+    },
   ],
 };
 
 /**
- * Proof set as giant numerals. `mark` is a display-only short form; `value`
- * and `label` carry the claim for screen readers and for the visible caption.
+ * The firm's standing, set as a short ledger under the home hero. Each entry
+ * restates a credential above: `value` is the claim, `label` its detail.
  */
-export const proof = [
-  { mark: "30+", value: "30+ years in practice", label: "Federal and enterprise rollouts" },
-  { mark: "II", value: "Secret Level II", label: "Cleared for federal engagements" },
-  { mark: "ADKAR", value: "Prosci ADKAR certified", label: "Certified 2009 and 2016" },
-  { mark: "365", value: "Microsoft 365 Certified", label: "Fundamentals" },
+export const standing = [
+  { value: "30+ years", label: "Federal and enterprise rollouts" },
+  { value: "Secret Level II", label: "Cleared for federal engagements" },
+  { value: "Prosci ADKAR", label: "Certified 2009 and 2016" },
 ];
 
 export const principal = {

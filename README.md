@@ -5,9 +5,9 @@ specializing in Microsoft 365 adoption for Canadian public-sector and enterprise
 organizations, and the company behind **Advanta365**. The site's job is to earn a first
 conversation.
 
-The visual identity is **"Briefing"**: paper and ink grounds shared with Advanta365, its
-highlighter blue behind the words that matter, Newsreader statements, and arguments made
-visible as numbered exhibits. See `DESIGN.md` for the system and `PRODUCT.md` for brand
+The visual identity is **"Counsel"**: a quiet boutique advisory look, with warm paper and
+stone grounds, deep ink, one claret accent, Source Serif 4 statements, and proof set plainly
+high on the page. See `DESIGN.md` for the system and `PRODUCT.md` for brand
 and facts.
 
 Live: https://echo-five-website.vercel.app (Vercel, deployed from `main`).
@@ -16,8 +16,8 @@ Live: https://echo-five-website.vercel.app (Vercel, deployed from `main`).
 
 - **Next.js 16** (App Router, Turbopack) · **React 19** · **TypeScript** (strict)
 - **Tailwind CSS v4** (`@tailwindcss/postcss`; tokens in `app/globals.css`)
-- Fonts self-hosted via `next/font/local` (`app/fonts`, OFL): **Newsreader** (statements),
-  **Geist** (text), **Geist Mono** (labels and figures)
+- Fonts self-hosted via `next/font/local` (`app/fonts`, OFL): **Source Serif 4**
+  (statements) and **Libre Franklin** (text and labels)
 - No runtime dependencies beyond Next and React. Motion is CSS plus one
   IntersectionObserver (`components/motion/MotionRoot.tsx`); every page is fully readable
   without JavaScript and with reduced motion.
@@ -80,9 +80,8 @@ app/
   globals.css           Design tokens, tones, type roles, motion, components
   api/contact/route.ts  Contact form delivery (Resend REST API)
 components/
-  ui/                   Button, Arrow, Mark (highlighter), Lines, Index, Exhibit, Logo
+  ui/                   Button, Arrow, Kicker, Lines, Logo
   site/                 Header, Footer, MobileCta, PageHero, Closing, Talk
-  exhibits/             AdoptionGap, AdkarBars, DocStack (drawn figures)
   motion/MotionRoot     The one scroll-in observer
   home/ services/ approach/ advanta/ about/ contact/ legal/   Page sections
 lib/
@@ -115,5 +114,5 @@ The form posts to `app/api/contact/route.ts`, which delivers via the
 WCAG 2.1 AA is the floor: checked contrast on every token pair, one `h1` per page, skip
 link, landmarks, keyboard-operable menu (focus trapped, page behind inert, Escape closes),
 labelled form fields with inline errors and focus management, 44px targets, pausable
-marquee, and `prefers-reduced-motion` support. Reveal effects only engage once a script has
+and `prefers-reduced-motion` support. Reveal effects only engage once a script has
 marked `<html class="js">`.

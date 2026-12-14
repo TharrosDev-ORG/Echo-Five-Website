@@ -10,13 +10,11 @@ a generated share card, and one API route.
 
 | Component | Why it is a client component |
 | --- | --- |
-| `site/Header` | scroll state (frosted, hide on scroll down), active route, mobile menu dialog |
+| `site/Header` | scroll state (hairline, hide on scroll down), active route, mobile menu dialog |
 | `site/MobileCta` | shows after the first screen on phones; hidden on `/contact` |
 | `site/Talk` | click-to-load YouTube facade (`youtube-nocookie.com`) |
-| `home/ClientMarquee` | pause and play control for the scrolling client names |
 | `motion/MotionRoot` | one IntersectionObserver that adds `is-in` to scroll-in elements |
 | `contact/ContactForm` | submission, validation, focus management, email fallback |
-| `approach/*` | the ADKAR sequence tracks the active stage while scrolling |
 
 Interactive pieces render complete, readable content without JavaScript.
 
@@ -28,8 +26,8 @@ no-preference`, and the script removes `js` again after 2.5 seconds if the app n
 boots (`MotionRoot` adds `reveal-ready`). So content is never stuck hidden.
 
 Attributes `MotionRoot` watches: `data-reveal`, `data-lines` (from `ui/Lines`),
-`data-sweep` (from `ui/Mark`), `data-observe` (figures), plus `data-draw`, `data-fade`,
-`data-grow`, `data-grow-x` inside an observed figure. See `DESIGN.md`.
+`data-observe` (figures), plus `data-draw`, `data-fade`, `data-grow`, `data-grow-x`
+inside an observed figure. See `DESIGN.md`.
 
 `app/template.tsx` gives each page a short enter transition.
 
@@ -70,9 +68,9 @@ Content-Security-Policy is static (no nonces, which would force dynamic renderin
   pre-paint script in `app/layout.tsx` is covered by the same allowance. Dev adds
   `'unsafe-eval'` (React dev tooling) and `ws:` in `connect-src` (HMR).
 - `style-src 'self' 'unsafe-inline'` for React `style` attributes; `img-src 'self' data:
-  blob:` (the grain texture is a data URI); `font-src 'self'` (fonts are self-hosted).
-- `frame-src https://www.youtube-nocookie.com` for the talk player. Its poster
-  (`/talk-poster.jpg`) is self-hosted. Adding any other embed or third-party script
+  blob:` (allowed for inline images; none in use today); `font-src 'self'` (fonts are self-hosted).
+- `frame-src https://www.youtube-nocookie.com` for the talk player, which shows a
+  typeset title card until pressed. Adding any other embed or third-party script
   means adding its origin here.
 - `form-action 'self' mailto:`: the contact form's no-JavaScript fallback posts to a
   `mailto:` link.
@@ -90,9 +88,9 @@ named objects and render them. To change wording, edit data, never markup.
 
 ## Styling
 
-Tailwind v4. `app/globals.css` holds the tone variables (`tone-paper`, `tone-mist`,
-`tone-night`) in `@layer base`, the semantic color and type tokens in `@theme`, and the
-house components (`.btn`, `.mark`, `.link`, `.field`, `.marquee`, motion) in
+Tailwind v4. `app/globals.css` holds the tone variables (`tone-paper`, `tone-stone`,
+`tone-ink`) in `@layer base`, the semantic color and type tokens in `@theme`, and the
+house components (`.btn`, `.link`, `.field`, `.arrow`, motion) in
 `@layer components`, so Tailwind utilities can always override them.
 
 ## Redirects

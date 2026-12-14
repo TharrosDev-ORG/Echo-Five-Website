@@ -11,28 +11,19 @@ import MotionRoot from "@/components/motion/MotionRoot";
 
 // Self-hosted (OFL) latin variable subsets. Fetching through next/font/google
 // fails on Vercel's Turbopack builders.
-const newsreader = localFont({
-  src: [
-    { path: "./fonts/Newsreader-Variable-latin.woff2", style: "normal", weight: "200 800" },
-    { path: "./fonts/Newsreader-Italic-Variable-latin.woff2", style: "italic", weight: "200 800" },
-  ],
-  variable: "--font-newsreader",
+const serif = localFont({
+  src: "./fonts/SourceSerif4-Variable-latin.woff2",
+  weight: "200 900",
+  variable: "--font-source-serif",
   display: "swap",
   adjustFontFallback: "Times New Roman",
 });
 
 const sans = localFont({
-  src: "./fonts/Geist-Variable-latin.woff2",
-  variable: "--font-geist",
+  src: "./fonts/LibreFranklin-Variable-latin.woff2",
+  variable: "--font-franklin",
   display: "swap",
-  weight: "400 600",
-});
-
-const mono = localFont({
-  src: "./fonts/GeistMono-Variable-latin.woff2",
-  variable: "--font-geist-mono",
-  display: "swap",
-  weight: "400 600",
+  weight: "100 900",
 });
 
 const defaultTitle = `${site.name} · Microsoft 365 change management`;
@@ -70,7 +61,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  themeColor: "#F8F6F1",
   colorScheme: "light",
   viewportFit: "cover",
 };
@@ -147,7 +138,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en-CA"
       id="top"
       data-scroll-behavior="smooth"
-      className={`${newsreader.variable} ${sans.variable} ${mono.variable}`}
+      className={`${serif.variable} ${sans.variable}`}
       suppressHydrationWarning
     >
       <head>

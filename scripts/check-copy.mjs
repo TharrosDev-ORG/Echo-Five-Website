@@ -7,7 +7,7 @@ const rules = [
   {
     name: "legacy-tokens",
     dirs: ["app", "components", "lib"],
-    pattern: /spruce|citron|bricolage|signal-?rail|\bblue-l\b|card-shadow/i,
+    pattern: /spruce|citron|bricolage|signal-?rail|\bblue-l\b|card-shadow|newsreader|geist|tone-(mist|night)|86c1ff|2348f5|\bbg-mark\b/i,
   },
   { name: "old-years", dirs: ["lib"], pattern: /20\+|\btwenty\b/i },
   { name: "no-price", dirs: ["app", "components", "lib"], pattern: /\$\s?\d[\d,]*\.\d{2}|\bCAD\b/ },
